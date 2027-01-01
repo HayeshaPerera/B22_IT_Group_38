@@ -1,0 +1,5 @@
+target/
+.idea/
+*.jar
+application.yml
+.DS_Store
