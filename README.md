@@ -1,4 +1,4 @@
-# IS4600 ITQA Assignment - Group 38 Test Automation (`B22_AI_Group_38`)
+# IS4600 ITQA Assignment - Group 38 Test Automation (`B22_IT_Group_38`)
 
 Automated API and UI test suite for the **QA Training App** using **Java 21, Maven, Cucumber (BDD), Selenium WebDriver, and Rest Assured**.
 
@@ -13,13 +13,13 @@ Automated API and UI test suite for the **QA Training App** using **Java 21, Mav
 - **Member 03 (`225119J`):** Plant Management (`features/member03/`, `com.group38.qa.steps.member03`)
 
 ## How Teammates Should Contribute (PR Workflow)
-1. Clone `main`: `git clone https://github.com/HayeshaPerera/B22_AI_Group_38.git`
+1. Clone `main`: `git clone https://github.com/HayeshaPerera/B22_IT_Group_38.git`
 2. Create your branch from `main`: `git checkout -b memberXX-<index>`
 3. Add your `.feature` files under `src/test/resources/features/memberXX/` and step definitions under `src/test/java/com/group38/steps/memberXX/`
 4. Push your branch and open a **Pull Request (PR) to `main`**.
 
 ## How to Run Tests
-Start `qa-training-app.jar` first, then run inside `B22_AI_Group_38`:
+Start `qa-training-app.jar` first, then run inside `B22_IT_Group_38`:
 
 ```powershell
 # Run ALL tests (override port if running on 8081)
