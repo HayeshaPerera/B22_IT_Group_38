@@ -4,8 +4,8 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>com.group38.qa</groupId>
-    <artifactId>b22-ai-group-38-automation</artifactId>
+    <groupId>com.group38</groupId>
+    <artifactId>B22_AI_Group_38</artifactId>
     <version>1.0.0</version>
     <name>IS4600 Group 38 - QA Training App Automation</name>
 
@@ -13,15 +13,25 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <maven.compiler.source>21</maven.compiler.source>
         <maven.compiler.target>21</maven.compiler.target>
-        <cucumber.version>7.20.1</cucumber.version>
-        <junit.jupiter.version>5.11.4</junit.jupiter.version>
-        <junit.platform.version>1.11.4</junit.platform.version>
-        <selenium.version>4.27.0</selenium.version>
-        <restassured.version>5.5.0</restassured.version>
+        <cucumber.version>7.31.0</cucumber.version>
+        <selenium.version>4.38.0</selenium.version>
+        <restassured.version>5.5.6</restassured.version>
     </properties>
 
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>org.junit</groupId>
+                <artifactId>junit-bom</artifactId>
+                <version>5.13.4</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
     <dependencies>
-        <!-- Cucumber BDD -->
+        <!-- Cucumber BDD + PicoContainer -->
         <dependency>
             <groupId>io.cucumber</groupId>
             <artifactId>cucumber-java</artifactId>
@@ -34,22 +44,26 @@
             <version>${cucumber.version}</version>
             <scope>test</scope>
         </dependency>
+        <dependency>
+            <groupId>io.cucumber</groupId>
+            <artifactId>cucumber-picocontainer</artifactId>
+            <version>${cucumber.version}</version>
+            <scope>test</scope>
+        </dependency>
 
         <!-- JUnit 5 Platform Suite -->
         <dependency>
             <groupId>org.junit.platform</groupId>
             <artifactId>junit-platform-suite</artifactId>
-            <version>${junit.platform.version}</version>
             <scope>test</scope>
         </dependency>
         <dependency>
             <groupId>org.junit.jupiter</groupId>
-            <artifactId>junit-jupiter-api</artifactId>
-            <version>${junit.jupiter.version}</version>
+            <artifactId>junit-jupiter</artifactId>
             <scope>test</scope>
         </dependency>
 
-        <!-- Selenium WebDriver (includes Selenium Manager for automatic browser driver setup) -->
+        <!-- Selenium WebDriver (auto-manages ChromeDriver/EdgeDriver) -->
         <dependency>
             <groupId>org.seleniumhq.selenium</groupId>
             <artifactId>selenium-java</artifactId>
@@ -57,7 +71,7 @@
             <scope>test</scope>
         </dependency>
 
-        <!-- Rest Assured for API Automation -->
+        <!-- Rest Assured + Jackson for API Automation -->
         <dependency>
             <groupId>io.rest-assured</groupId>
             <artifactId>rest-assured</artifactId>
@@ -71,7 +85,7 @@
             <scope>test</scope>
         </dependency>
 
-        <!-- Logging (keeps SLF4J clean) -->
+        <!-- Logging -->
         <dependency>
             <groupId>org.slf4j</groupId>
             <artifactId>slf4j-simple</artifactId>
@@ -94,17 +108,11 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
-                <version>3.5.2</version>
+                <version>3.5.4</version>
                 <configuration>
                     <includes>
-                        <include>**/TestRunner.java</include>
+                        <include>**/RunCucumberTest.java</include>
                     </includes>
-                    <systemPropertyVariables>
-                        <base.url>${base.url}</base.url>
-                        <headless>${headless}</headless>
-                        <browser>${browser}</browser>
-                        <cucumber.filter.tags>${cucumber.filter.tags}</cucumber.filter.tags>
-                    </systemPropertyVariables>
                 </configuration>
             </plugin>
         </plugins>

@@ -2,5 +2,7 @@ target/
 .idea/
 *.iml
 .vscode/
+*.jar
+application.yml
 .DS_Store
 *.log

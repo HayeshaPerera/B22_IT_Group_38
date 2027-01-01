@@ -30,6 +30,10 @@ public class Config {
     }
 
     public static String baseUrl() {
+        String alt = System.getProperty("baseUrl");
+        if (alt != null && !alt.isBlank()) {
+            return alt.trim();
+        }
         return get("base.url", "http://localhost:8081");
     }
 
