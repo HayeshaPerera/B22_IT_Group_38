@@ -1,5 +1,6 @@
 package com.group38.steps.member01;
 
+import com.group38.api.CategoryApi;
 import com.group38.support.Config;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
@@ -57,5 +58,37 @@ public class AuthenticationApiSteps {
         checkResponse(status, false, "Validation failed");
         assertEquals(error, response.jsonPath().getString("errors." + field));
         RegistrationData.verifyAbsent(account, field);
+    }
+
+    private String clientToken;
+
+    @When("the {word} requests the client profile")
+    public void profile(String role) {
+        String token = switch (role) {
+            case "guest" -> null;
+            case "administrator" -> CategoryApi.adminLogin();
+            default -> throw new IllegalArgumentException(role);
+        };
+        response = CategoryApi.send("GET", "/api/client/me", token, null);
+    }
+
+    @Then("the profile is withheld with {int} and {string}")
+    public void denied(int status, String message) {
+        checkResponse(status, false, message);
+        assertNull(response.jsonPath().get("data"));
+    }
+
+    @When("a signed-in client logs out through the API")
+    public void logout() {
+        clientToken = CategoryApi.clientLogin();
+        CategoryApi.send("GET", "/api/client/me", clientToken, null).then().statusCode(200);
+        response = CategoryApi.send("POST", "/api/client/auth/logout", clientToken, null);
+    }
+
+    @Then("logout succeeds and the same token is rejected")
+    public void revoked() {
+        checkResponse(200, true, "You have been logged out successfully.");
+        response = CategoryApi.send("GET", "/api/client/me", clientToken, null);
+        denied(401, "Invalid or expired token");
     }
 }

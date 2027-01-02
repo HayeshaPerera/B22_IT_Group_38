@@ -60,3 +60,18 @@ Feature: Client registration and account access
   Scenario: M01-API-012 Passwords do not match
     When a guest registers through the API with confirmPassword set to "Valid@124"
     Then registration returns 400 with confirmPassword error "Passwords do not match"
+
+  @M01-API-013
+  Scenario: M01-API-013 Guests cannot read client details
+    When the guest requests the client profile
+    Then the profile is withheld with 401 and "Authentication required"
+
+  @M01-API-014
+  Scenario: M01-API-014 An admin token cannot read a client profile
+    When the administrator requests the client profile
+    Then the profile is withheld with 403 and "You do not have permission to access this resource"
+
+  @M01-API-015
+  Scenario: M01-API-015 Logout revokes the client token
+    When a signed-in client logs out through the API
+    Then logout succeeds and the same token is rejected
