@@ -45,4 +45,17 @@ public class AuthenticationApiSteps {
         assertNull(json.get("data.token"));
         assertNull(json.get("token"));
     }
+
+    @When("a guest registers through the API with {word} set to {string}")
+    public void invalidRegistration(String field, String value) {
+        RegistrationData.setField(account, field, value);
+        register();
+    }
+
+    @Then("registration returns {int} with {word} error {string}")
+    public void rejected(int status, String field, String error) {
+        checkResponse(status, false, "Validation failed");
+        assertEquals(error, response.jsonPath().getString("errors." + field));
+        RegistrationData.verifyAbsent(account, field);
+    }
 }

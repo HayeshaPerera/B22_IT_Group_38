@@ -1,5 +1,11 @@
 package com.group38.steps.member01;
 
+import com.group38.api.CategoryApi;
+import com.group38.support.Config;
+
+import static io.restassured.RestAssured.given;
+import static org.hamcrest.Matchers.equalTo;
+
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.UUID;
@@ -16,5 +22,21 @@ public final class RegistrationData {
                 "email", username + "@example.com",
                 "password", "Valid@123",
                 "confirmPassword", "Valid@123"));
+    }
+
+    public static void setField(Map<String, String> account, String field, String value) {
+        account.put(field, value);
+        if (field.equals("password") && !value.isEmpty()) {
+            account.put("confirmPassword", value);
+        }
+    }
+
+    public static void verifyAbsent(Map<String, String> account, String invalidField) {
+        // Search by the untouched identifier, even when the submitted value belongs to a seeded user.
+        String key = invalidField.equals("username") ? "email" : "username";
+        given().baseUri(Config.BASE_URL).auth().oauth2(CategoryApi.adminLogin())
+                .queryParam("search", account.get(key))
+                .get("/api/admin/users").then().statusCode(200)
+                .body("data.totalElements", equalTo(0));
     }
 }
