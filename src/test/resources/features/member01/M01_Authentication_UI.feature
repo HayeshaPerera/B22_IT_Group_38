@@ -53,3 +53,27 @@ Feature: Client registration and session controls
     Given a guest opens client registration
     When the guest submits the form with username set to "member nine"
     Then a red username error reads "Username can only contain letters, numbers and underscores" on the registration form
+
+  @M01-UI-010
+  Scenario: M01-UI-010 Password is required
+    Given a guest opens client registration
+    When the guest submits the form with password set to ""
+    Then a red password error reads "Password is required" on the registration form
+
+  @M01-UI-011
+  Scenario: M01-UI-011 Password must be between 8 and 20 characters
+    Given a guest opens client registration
+    When the guest submits the form with password set to "Aa1xxxxxxxxxxxxxxxxxx"
+    Then a red password error reads "Password must be between 8 and 20 characters" on the registration form
+
+  @M01-UI-012
+  Scenario: M01-UI-012 Please confirm your password
+    Given a guest opens client registration
+    When the guest submits the form with confirmPassword set to ""
+    Then a red confirmPassword error reads "Please confirm your password" on the registration form
+
+  @M01-UI-013
+  Scenario: M01-UI-013 Passwords do not match
+    Given a guest opens client registration
+    When the guest submits the form with confirmPassword set to "Valid@124"
+    Then a red confirmPassword error reads "Passwords do not match" on the registration form
