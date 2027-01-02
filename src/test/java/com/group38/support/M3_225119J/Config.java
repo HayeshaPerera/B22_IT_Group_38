@@ -1,4 +1,4 @@
-package com.group38.qa.config;
+package com.group38.support.M3_225119J;
 
 import java.io.IOException;
 import java.io.InputStream;

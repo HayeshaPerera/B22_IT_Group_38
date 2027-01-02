@@ -1,4 +1,4 @@
-package com.group38.support;
+package com.group38.support.M2_225101X;
 
 import io.cucumber.java.After;
 import io.cucumber.java.Before;

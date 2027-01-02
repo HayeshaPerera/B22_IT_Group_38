@@ -1,6 +1,6 @@
-package com.group38.qa.utils;
+package com.group38.api.M3_225119J;
 
-import com.group38.qa.config.Config;
+import com.group38.support.M3_225119J.Config;
 import io.restassured.RestAssured;
 import io.restassured.http.ContentType;
 import io.restassured.response.Response;

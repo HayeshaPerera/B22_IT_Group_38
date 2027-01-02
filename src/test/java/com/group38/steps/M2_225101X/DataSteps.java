@@ -1,7 +1,7 @@
-package com.group38.steps.m2;
+package com.group38.steps.M2_225101X;
 
-import com.group38.api.CategoryApi;
-import com.group38.support.World;
+import com.group38.api.M2_225101X.CategoryApi;
+import com.group38.support.M2_225101X.World;
 import io.cucumber.java.en.Given;
 
 /** Preconditions: prepare the data each test case needs (through the API). */

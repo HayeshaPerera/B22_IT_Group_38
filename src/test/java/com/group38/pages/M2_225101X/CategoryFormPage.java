@@ -1,4 +1,4 @@
-package com.group38.pages;
+package com.group38.pages.M2_225101X;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;

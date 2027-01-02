@@ -1,9 +1,9 @@
-package com.group38.steps.m2;
+package com.group38.steps.M2_225101X;
 
-import com.group38.pages.CategoriesPage;
-import com.group38.pages.CategoryFormPage;
-import com.group38.pages.LoginPage;
-import com.group38.support.World;
+import com.group38.pages.M2_225101X.CategoriesPage;
+import com.group38.pages.M2_225101X.CategoryFormPage;
+import com.group38.pages.M2_225101X.LoginPage;
+import com.group38.support.M2_225101X.World;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;

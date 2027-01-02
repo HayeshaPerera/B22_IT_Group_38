@@ -1,4 +1,4 @@
-package com.group38.support;
+package com.group38.support.M2_225101X;
 
 import io.restassured.response.Response;
 import org.openqa.selenium.WebDriver;

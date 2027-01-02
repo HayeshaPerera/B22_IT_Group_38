@@ -9,8 +9,22 @@ Automated API and UI test suite for the **QA Training App** using **Java 21, Mav
 - **Test Runner & Reporting:** JUnit 5 Platform Suite (`RunCucumberTest.java`) + Cucumber HTML Report
 
 ## Modules Included on `main`
-- **Member 02 (`225101X`):** Category Management (`features/m2/`, `com.group38.steps.m2`)
-- **Member 03 (`225119J`):** Plant Management (`features/member03/`, `com.group38.qa.steps.member03`)
+- **Member 02 (`225101X`):** Category Management (`features/M2-225101X/`, `com.group38.steps.M2_225101X`)
+- **Member 03 (`225119J`):** Plant Management (`features/M3-225119J/`, `com.group38.steps.M3_225119J`)
+
+## Project Structure
+```text
+src/test/
+├── java/com/group38/
+│   ├── api/       M2_225101X/, M3_225119J/    (REST API helpers)
+│   ├── pages/     M2_225101X/, M3_225119J/    (Selenium Page Objects)
+│   ├── runners/   RunCucumberTest.java        (Single unified Cucumber runner)
+│   ├── steps/     M2_225101X/, M3_225119J/    (Cucumber step definitions)
+│   └── support/   M2_225101X/, M3_225119J/    (Config, Hooks, Driver/World)
+└── resources/
+    ├── config.properties
+    └── features/  M2-225101X/, M3-225119J/    (Gherkin .feature files)
+```
 
 ## How Teammates Should Contribute (PR Workflow)
 1. Clone `main`: `git clone https://github.com/HayeshaPerera/B22_IT_Group_38.git`

@@ -1,7 +1,7 @@
-package com.group38.qa.steps.member03;
+package com.group38.steps.M3_225119J;
 
-import com.group38.qa.config.Config;
-import com.group38.qa.utils.ApiHelper;
+import com.group38.api.M3_225119J.ApiHelper;
+import com.group38.support.M3_225119J.Config;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;

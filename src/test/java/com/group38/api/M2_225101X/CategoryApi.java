@@ -1,6 +1,6 @@
-package com.group38.api;
+package com.group38.api.M2_225101X;
 
-import com.group38.support.Config;
+import com.group38.support.M2_225101X.Config;
 import io.restassured.http.ContentType;
 import io.restassured.response.Response;
 import io.restassured.specification.RequestSpecification;

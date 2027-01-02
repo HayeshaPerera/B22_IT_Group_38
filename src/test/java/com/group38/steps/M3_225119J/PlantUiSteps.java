@@ -1,10 +1,10 @@
-package com.group38.qa.steps.member03;
+package com.group38.steps.M3_225119J;
 
-import com.group38.qa.pages.AdminLoginPage;
-import com.group38.qa.pages.AdminPlantFormPage;
-import com.group38.qa.pages.AdminPlantsListPage;
-import com.group38.qa.utils.ApiHelper;
-import com.group38.qa.utils.DriverManager;
+import com.group38.api.M3_225119J.ApiHelper;
+import com.group38.pages.M3_225119J.AdminLoginPage;
+import com.group38.pages.M3_225119J.AdminPlantFormPage;
+import com.group38.pages.M3_225119J.AdminPlantsListPage;
+import com.group38.support.M3_225119J.DriverManager;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;

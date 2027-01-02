@@ -1,6 +1,6 @@
-package com.group38.qa.pages;
+package com.group38.pages.M3_225119J;
 
-import com.group38.qa.config.Config;
+import com.group38.support.M3_225119J.Config;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;

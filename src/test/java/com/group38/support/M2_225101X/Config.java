@@ -1,4 +1,4 @@
-package com.group38.support;
+package com.group38.support.M2_225101X;
 
 /** Settings in one place. Override on the command line, e.g. -DbaseUrl=http://localhost:9090 */
 public final class Config {

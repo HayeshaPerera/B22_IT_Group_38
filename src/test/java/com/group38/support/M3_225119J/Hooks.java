@@ -1,7 +1,6 @@
-package com.group38.qa.hooks;
+package com.group38.support.M3_225119J;
 
-import com.group38.qa.utils.ApiHelper;
-import com.group38.qa.utils.DriverManager;
+import com.group38.api.M3_225119J.ApiHelper;
 import io.cucumber.java.After;
 import io.cucumber.java.Scenario;
 import org.openqa.selenium.OutputType;

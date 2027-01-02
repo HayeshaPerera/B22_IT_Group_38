@@ -1,6 +1,6 @@
-package com.group38.pages;
+package com.group38.pages.M2_225101X;
 
-import com.group38.support.Config;
+import com.group38.support.M2_225101X.Config;
 import org.openqa.selenium.By;
 import org.openqa.selenium.StaleElementReferenceException;
 import org.openqa.selenium.WebDriver;
