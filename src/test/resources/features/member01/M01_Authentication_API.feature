@@ -40,3 +40,23 @@ Feature: Client registration and account access
   Scenario: M01-API-008 Username is already taken
     When a guest registers through the API with username set to "ADMIN"
     Then registration returns 409 with username error "Username is already taken"
+
+  @M01-API-009
+  Scenario: M01-API-009 Password must be between 8 and 20 characters
+    When a guest registers through the API with password set to "Abc1234"
+    Then registration returns 400 with password error "Password must be between 8 and 20 characters"
+
+  @M01-API-010
+  Scenario: M01-API-010 Password must contain at least one uppercase letter, one lowercase letter and one number
+    When a guest registers through the API with password set to "lowercase123"
+    Then registration returns 400 with password error "Password must contain at least one uppercase letter, one lowercase letter and one number"
+
+  @M01-API-011
+  Scenario: M01-API-011 Please confirm your password
+    When a guest registers through the API with confirmPassword set to ""
+    Then registration returns 400 with confirmPassword error "Please confirm your password"
+
+  @M01-API-012
+  Scenario: M01-API-012 Passwords do not match
+    When a guest registers through the API with confirmPassword set to "Valid@124"
+    Then registration returns 400 with confirmPassword error "Passwords do not match"
