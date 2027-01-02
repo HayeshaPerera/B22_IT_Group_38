@@ -6,7 +6,8 @@ import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import io.restassured.response.Response;
 
-import java.time.Instant;
+import java.time.OffsetDateTime;
+import java.time.ZoneOffset;
 import java.util.Map;
 
 import static io.restassured.RestAssured.given;
@@ -15,6 +16,7 @@ import static org.junit.jupiter.api.Assertions.*;
 public class AuthenticationApiSteps {
     private final Map<String, String> account = RegistrationData.valid();
     private Response response;
+    private String clientToken;
 
     private Response post(String action, Map<String, String> body) {
         return given().baseUri(Config.BASE_URL).contentType("application/json")
@@ -28,7 +30,7 @@ public class AuthenticationApiSteps {
 
     private void checkResponse(int status, boolean success, String message) {
         assertEquals(status, response.statusCode(), () -> response.jsonPath().getString("message"));
-        assertEquals(success, response.jsonPath().getBoolean("success"));
+        assertEquals(Boolean.valueOf(success), response.jsonPath().get("success"));
         assertEquals(message, response.jsonPath().getString("message"));
     }
 
@@ -42,7 +44,7 @@ public class AuthenticationApiSteps {
         assertEquals("CLIENT", json.getString("data.role"));
         assertEquals("ACTIVE", json.getString("data.status"));
         assertTrue(json.getLong("data.id") > 0);
-        Instant.parse(json.getString("data.registeredAt"));
+        assertEquals(ZoneOffset.UTC, OffsetDateTime.parse(json.getString("data.registeredAt")).getOffset());
         assertNull(json.get("data.token"));
         assertNull(json.get("token"));
     }
@@ -59,8 +61,6 @@ public class AuthenticationApiSteps {
         assertEquals(error, response.jsonPath().getString("errors." + field));
         RegistrationData.verifyAbsent(account, field);
     }
-
-    private String clientToken;
 
     @When("the {word} requests the client profile")
     public void profile(String role) {

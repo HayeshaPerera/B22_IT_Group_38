@@ -3,12 +3,12 @@ package com.group38.steps.member01;
 import com.group38.api.CategoryApi;
 import com.group38.support.Config;
 
-import static io.restassured.RestAssured.given;
-import static org.hamcrest.Matchers.equalTo;
-
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.UUID;
+
+import static io.restassured.RestAssured.given;
+import static org.hamcrest.Matchers.equalTo;
 
 public final class RegistrationData {
     private RegistrationData() {}
@@ -16,12 +16,13 @@ public final class RegistrationData {
     public static Map<String, String> valid() {
         // Both identifiers must stay unique when the suite runs against a persistent database.
         String username = "m01" + UUID.randomUUID().toString().substring(0, 8);
-        return new LinkedHashMap<>(Map.of(
-                "fullName", "Member One",
-                "username", username,
-                "email", username + "@example.com",
-                "password", "Valid@123",
-                "confirmPassword", "Valid@123"));
+        Map<String, String> fields = new LinkedHashMap<>();
+        fields.put("fullName", "Member One");
+        fields.put("email", username + "@example.com");
+        fields.put("username", username);
+        fields.put("password", "Valid@123");
+        fields.put("confirmPassword", "Valid@123");
+        return fields;
     }
 
     public static void setField(Map<String, String> account, String field, String value) {
