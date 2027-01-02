@@ -77,3 +77,15 @@ Feature: Client registration and session controls
     Given a guest opens client registration
     When the guest submits the form with confirmPassword set to "Valid@124"
     Then a red confirmPassword error reads "Passwords do not match" on the registration form
+
+  @M01-UI-014
+  Scenario: M01-UI-014 Signed-in clients cannot return to registration
+    Given the seeded client is signed in on the catalog
+    When the client opens registration directly
+    Then the catalog replaces the registration form
+
+  @M01-UI-015
+  Scenario: M01-UI-015 Logout restores the guest catalog
+    Given the seeded client is signed in on the catalog
+    When the client selects Logout in the header
+    Then the catalog confirms logout and shows guest links

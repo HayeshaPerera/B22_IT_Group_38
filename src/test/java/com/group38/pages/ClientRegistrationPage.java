@@ -47,4 +47,30 @@ public class ClientRegistrationPage extends BasePage {
     public WebElement errorFor(String field) {
         return visible(By.id(field + "-error"));
     }
+
+    public void signIn(String username, String password) {
+        open("/client/login");
+        type(By.id("username"), username);
+        type(By.id("password"), password);
+        visible(By.id("login-submit")).click();
+        awaitPath("/client/plants");
+        header("logout");
+    }
+
+    private WebElement header(String action) {
+        return visible(By.cssSelector("[data-testid='header-" + action + "']"));
+    }
+
+    public void logout() {
+        header("logout").click();
+    }
+
+    public boolean guestHeader() {
+        return header("login").isDisplayed() && header("register").isDisplayed()
+                && driver.findElements(By.cssSelector("[data-testid='header-logout']")).isEmpty();
+    }
+
+    public boolean registrationDisplayed() {
+        return driver.findElements(By.id("register-submit")).stream().anyMatch(WebElement::isDisplayed);
+    }
 }

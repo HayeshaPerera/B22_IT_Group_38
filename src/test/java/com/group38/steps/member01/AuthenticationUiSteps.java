@@ -1,6 +1,7 @@
 package com.group38.steps.member01;
 
 import com.group38.pages.ClientRegistrationPage;
+import com.group38.support.Config;
 import com.group38.support.World;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
@@ -63,5 +64,35 @@ public class AuthenticationUiSteps {
                 + page.input(field).getRect().getHeight(), "Feedback should be below the field");
         page.awaitPath("/client/register");
         RegistrationData.verifyAbsent(account, field);
+    }
+
+    @Given("the seeded client is signed in on the catalog")
+    public void login() {
+        page.signIn(Config.CLIENT_USER, Config.CLIENT_PASSWORD);
+    }
+
+    @When("the client opens registration directly")
+    public void revisit() {
+        page.openRegistration();
+    }
+
+    @Then("the catalog replaces the registration form")
+    public void redirected() {
+        page.awaitPath("/client/plants");
+        assertFalse(page.registrationDisplayed());
+        assertTrue(page.hasSession());
+    }
+
+    @When("the client selects Logout in the header")
+    public void logout() {
+        page.logout();
+    }
+
+    @Then("the catalog confirms logout and shows guest links")
+    public void guest() {
+        page.awaitPath("/client/plants");
+        assertEquals("You have been logged out successfully.", page.notice());
+        assertTrue(page.guestHeader());
+        assertFalse(page.hasSession());
     }
 }
