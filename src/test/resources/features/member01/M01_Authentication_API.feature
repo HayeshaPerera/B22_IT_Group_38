@@ -75,3 +75,9 @@ Feature: Client registration and account access
   Scenario: M01-API-015 Logout revokes the client token
     When a signed-in client logs out through the API
     Then logout succeeds and the same token is rejected
+
+  @BUG-001
+  Scenario: BUG-001 A direct API registration allows subsequent login (M01-API-001)
+    When a guest registers a new client through the API
+    Then the API creates an active client without signing them in
+    And the newly registered client can sign in through the API

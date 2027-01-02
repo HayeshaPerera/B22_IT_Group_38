@@ -91,4 +91,12 @@ public class AuthenticationApiSteps {
         response = CategoryApi.send("GET", "/api/client/me", clientToken, null);
         denied(401, "Invalid or expired token");
     }
+
+    @Then("the newly registered client can sign in through the API")
+    public void signIn() {
+        response = post("login", Map.of("username", account.get("username"),
+                "password", account.get("password")));
+        checkResponse(200, true, "Login successful");
+        assertFalse(response.jsonPath().getString("data.token").isBlank());
+    }
 }
