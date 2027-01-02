@@ -23,7 +23,7 @@ public class ClientRegistrationPage extends BasePage {
 
     public void register() {
         WebElement submit = visible(By.id("register-submit"));
-        ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block:'center'})", submit);
+        ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block:'center', behavior:'instant'})", submit);
         submit.click();
     }
 
@@ -42,5 +42,9 @@ public class ClientRegistrationPage extends BasePage {
     public boolean hasSession() {
         return (boolean) ((JavascriptExecutor) driver).executeScript(
                 "return localStorage.getItem('qa.client.session') !== null");
+    }
+
+    public WebElement errorFor(String field) {
+        return visible(By.id(field + "-error"));
     }
 }

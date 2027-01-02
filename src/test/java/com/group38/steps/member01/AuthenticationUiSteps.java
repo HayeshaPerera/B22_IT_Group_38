@@ -6,6 +6,8 @@ import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 
+import org.openqa.selenium.support.Color;
+
 import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -42,5 +44,24 @@ public class AuthenticationUiSteps {
         page.awaitPath("/client/login");
         assertEquals("Registration successful. Please log in.", page.notice());
         assertFalse(page.hasSession());
+    }
+
+    @When("the guest submits the form with {word} set to {string}")
+    public void invalid(String field, String value) {
+        RegistrationData.setField(account, field, value);
+        submit();
+    }
+
+    @Then("a red {word} error reads {string} on the registration form")
+    public void error(String field, String message) {
+        var error = page.errorFor(field);
+        assertEquals(message, error.getText());
+        var color = Color.fromString(error.getCssValue("color")).getColor();
+        assertTrue(color.getRed() > color.getGreen() && color.getRed() > color.getBlue(),
+                "Expected red feedback, found " + color);
+        assertTrue(error.getRect().getY() >= page.input(field).getRect().getY()
+                + page.input(field).getRect().getHeight(), "Feedback should be below the field");
+        page.awaitPath("/client/register");
+        RegistrationData.verifyAbsent(account, field);
     }
 }
