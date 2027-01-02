@@ -25,3 +25,18 @@ Feature: Client registration and account access
   Scenario: M01-API-005 Email is already registered
     When a guest registers through the API with email set to "USER@QATRAINING.LOCAL"
     Then registration returns 409 with email error "Email is already registered"
+
+  @M01-API-006
+  Scenario: M01-API-006 Username must be between 4 and 20 characters
+    When a guest registers through the API with username set to "abc"
+    Then registration returns 400 with username error "Username must be between 4 and 20 characters"
+
+  @M01-API-007
+  Scenario: M01-API-007 Username can only contain letters, numbers and underscores
+    When a guest registers through the API with username set to "m01-name"
+    Then registration returns 400 with username error "Username can only contain letters, numbers and underscores"
+
+  @M01-API-008
+  Scenario: M01-API-008 Username is already taken
+    When a guest registers through the API with username set to "ADMIN"
+    Then registration returns 409 with username error "Username is already taken"
