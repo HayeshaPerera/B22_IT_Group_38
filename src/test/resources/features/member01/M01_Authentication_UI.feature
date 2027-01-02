@@ -35,3 +35,21 @@ Feature: Client registration and session controls
     Given a guest opens client registration
     When the guest submits the form with email set to "USER@QATRAINING.LOCAL"
     Then a red email error reads "Email is already registered" on the registration form
+
+  @M01-UI-007
+  Scenario: M01-UI-007 Username is required
+    Given a guest opens client registration
+    When the guest submits the form with username set to ""
+    Then a red username error reads "Username is required" on the registration form
+
+  @M01-UI-008
+  Scenario: M01-UI-008 Username must be between 4 and 20 characters
+    Given a guest opens client registration
+    When the guest submits the form with username set to "aaaaaaaaaaaaaaaaaaaaa"
+    Then a red username error reads "Username must be between 4 and 20 characters" on the registration form
+
+  @M01-UI-009
+  Scenario: M01-UI-009 Username can only contain letters, numbers and underscores
+    Given a guest opens client registration
+    When the guest submits the form with username set to "member nine"
+    Then a red username error reads "Username can only contain letters, numbers and underscores" on the registration form
